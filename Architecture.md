@@ -1,6 +1,7 @@
 ## Modules/Directories
 
 | Module/Directory | Description | Dependencies |
+| ---------------- | ----------- | ------------ |
 | core | A shared module that describes common interfaces uses by the query engine. |
 | query | All built-in Nandina queries are stored in this module. | core |
 | api | The SpringBoot application which hosts the RESTful API. | core, query |
