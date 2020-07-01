@@ -26,3 +26,13 @@ To debug/run the API using IntelliJ, create a build configuration that runs as a
 * Main class: `com.lantanagroup.nandina.NandinaApp`
 * VM Options: `-Dserver.port=8081 -Dconfig=config-local.json`
 * Use classpath of module: `api`
+
+## Version Updates
+
+To update the version number for the modules in the project run the following:
+
+```
+mvn versions:set -DnewVersion=2.50.1-SNAPSHOT
+mvn versions:revert
+mvn versions:commit
+```
