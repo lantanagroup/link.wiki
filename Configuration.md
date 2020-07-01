@@ -1,3 +1,19 @@
+## Override API Config
+
+All configurable properties are in `config.json`. To override the configurable properties without touching the original `config.json` file:
+
+Copy the `config.json` file and rename to `config-local.json`. Make customizations to the `config-local.json` file and tell your deployed installation of nandina-api where to find the customized config file.
+
+Since @Autowired Environments will not be loaded you will need to set a VM option such as `-Dconfig=config-local.json` or whatever you named your local config file. This VM option is read in the `JsonPropertySourceFactory.java` file.
+
+In source code, `config.json` is in `api/src/main/resources`. In a maven-compiled WAR file, it is in `WEB-INF/classes`. In the docker image, it is placed in the WAR placed in `/usr/local/tomcat/webapps/ROOT.war`, which gets extracted after the docker image is started in a container.
+
+## Override UI Config
+
+All configuration properties are in the `config.json` file.
+
+When the UI launches it looks for `assets/config.json` and then `assets/local.json`, and merges the two of them together; you don't have to re-specify all of the config parameters in `local.json` if they aren't different from `config.json`.
+
 ## Server
 
 | Property | Type | Description |
