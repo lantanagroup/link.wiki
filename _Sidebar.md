@@ -5,3 +5,4 @@
 * Release Process
 * Testing
    * [Cerner](https://github.com/lantanagroup/nandina/wiki/Testing-Cerner)
+* [Architecture](https://github.com/lantanagroup/nandina/wiki/Architecture)
