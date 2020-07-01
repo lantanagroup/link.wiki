@@ -36,3 +36,12 @@ mvn versions:set -DnewVersion=2.50.1-SNAPSHOT
 mvn versions:revert
 mvn versions:commit
 ```
+
+## Docker
+
+```
+cd /project/root
+docker build . --tag nandina-api
+cd /project/root/web
+docker build . --tag nandina-web
+```
