@@ -6,3 +6,7 @@
 * Testing
    * [Cerner](https://github.com/lantanagroup/nandina/wiki/Testing-Cerner)
 * [Architecture](https://github.com/lantanagroup/nandina/wiki/Architecture)
+   * Queries
+      * [Cerner](https://github.com/lantanagroup/nandina/wiki/Cerner-Queries)
+      * [US Core](https://github.com/lantanagroup/nandina/wiki/USCore-Queries)
+      * [SANER](https://github.com/lantanagroup/nandina/wiki/SANER-Queries)
