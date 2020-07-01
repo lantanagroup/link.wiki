@@ -7,3 +7,7 @@
 | api | The SpringBoot application which hosts the RESTful API. | core, query |
 | cli | The command line tool that can be used to execute the PillBox functionality | core, query |
 | web | The user interface for Nandina that uses the RESTful API | REST API |
+
+## External Dependencies
+
+TODO: HAPI, SpringBoot, etc.
