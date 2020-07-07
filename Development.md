@@ -24,7 +24,9 @@ The Nandina REST API (nandina-api) is in the `api` project/folder. It is depende
 
 To debug/run the API using IntelliJ, create a build configuration that runs as a `Spring Boot` application:
 * Main class: `com.lantanagroup.nandina.NandinaApp`
-* VM Options: `-Dserver.port=8081 -Dconfig=config-local.json`
+* VM Options: `-Dserver.port=8081 -Dconfig.resource=config-local.json`
+   * config.resource = a resource on the classpath
+   * config.file = a path to the resource on the file system
 * Use classpath of module: `api`
 
 ## Version Updates
