@@ -18,37 +18,22 @@ When the UI launches it looks for `assets/config.json` and then `assets/local.js
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| exportFormat | string | "xml" or "json" or "csv" |
 | fhirServerQueryBase | string | The base URL of the FHIR server used to query data when not connected via smart-on-fhir. |
-| fhirServerUserName | string | If basic authentication is required for the FHIR server, the username to authenticate with the FHIR server. |
-| fhirServerPassword | string | If basic authentication is required for the FHIR server, the password to authenticate with the FHIR server. |
-| fhirServerBearerToken | string | If a Bearer token is supported (such as an API key), the token value (without "Bearer " in it) to use to authenticate against the FHIR server. |
 | fhirServerStoreBase | string | The base url of the FHIR server to use for storing data, such as audit logs. |
-| auth | object | |
-| &nbsp;&nbsp;&nbsp;jwksUrl | string | The full URL to the authentication provider's JWKS to validate authentication tokens. |
+| fhirServerQueryAuth| object | |
+| authJwksUrl| string | The full URL to the authentication provider's JWKS to validate authentication tokens when passed from the UI to the server. |
+| fhirServerQueryAuth | object | |
+| &nbsp;&nbsp;mode | string | Either "user-bearer-token" or "basic" or "token" or "oauth2" |
+| &nbsp;&nbsp;username | string | The username for mode "token" or the client id used for mode "oauth2" |
+| &nbsp;&nbsp;password | string | The password for mode "token" or the secret used for mode "oauth2" |
+| &nbsp;&nbsp;tokenUrl | string | The url to request a new token when mode is "oauth2" |
+| &nbsp;&nbsp;token | string | The pre-defined token used when mode is "token" |
 | prepareQuery | string | The class to use/execute prior to running any of the other query classes. |
-| query | object | |
-| &nbsp;&nbsp;&nbsp;hospitalized | string | The class to use for the Hospitalized query. |
-| &nbsp;&nbsp;&nbsp;hospitalizedAndVentilated | string | The class to use for the Hospitalized & Ventilated query. |
-| &nbsp;&nbsp;&nbsp;hospitalOnset | string | The class to use for the Hospital Onset query. |
-| &nbsp;&nbsp;&nbsp;edOverflow | string | The class to use for the ED/Overflow query. |
-| &nbsp;&nbsp;&nbsp;edOverflowAndVentilated | string | The class to use for the ED/Overflow and Ventilated query. |
-| &nbsp;&nbsp;&nbsp;deaths | string | The class to use for the Deaths query. |
-| &nbsp;&nbsp;&nbsp;hospitalBeds | string | ... |
-| &nbsp;&nbsp;&nbsp;hospitalInpatientBeds | string | ... |
-| &nbsp;&nbsp;&nbsp;hospitalInpatientBedOcc | string | ... |
-| &nbsp;&nbsp;&nbsp;hospitalIcuBeds | string | ... |
-| &nbsp;&nbsp;&nbsp;hospitalIcuBedOcc | string | ... |
-| &nbsp;&nbsp;&nbsp;mechanicalVentilators | string | ... |
-| &nbsp;&nbsp;&nbsp;mechanicalVentilatorsUsed | string | ... |
-| terminology | object | |
-| &nbsp;&nbsp;&nbsp;covidCodesValueSet | string | The comma-separated list of codes that represent COVID-19 for the environment. |
-| &nbsp;&nbsp;&nbsp;ventilatorCodesValueSet | string | The comma-separated list of codes that represent the ventilation devices for the environment. |
-| &nbsp;&nbsp;&nbsp;intubationProcedureCodesValueSet | string | |
-| field | object | |
-| field.default | object | |
-| field.default.facilityId | string | |
-| field.default.summaryCensusId | string | |
+| formQuery | string | |
+| defaultField | Key/Value | |
+| &nbsp;&nbsp;facilityId | string | |
+| &nbsp;summaryCensusId | string | |
+| &nbsp;XXXX | string | Other fields that should have a default value (XXX = field id) |
 
 ## UI
 
