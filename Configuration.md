@@ -20,7 +20,6 @@ When the UI launches it looks for `assets/config.json` and then `assets/local.js
 | -------- | ---- | ----------- |
 | fhirServerQueryBase | string | The base URL of the FHIR server used to query data when not connected via smart-on-fhir. |
 | fhirServerStoreBase | string | The base url of the FHIR server to use for storing data, such as audit logs. |
-| fhirServerQueryAuth| object | |
 | authJwksUrl| string | The full URL to the authentication provider's JWKS to validate authentication tokens when passed from the UI to the server. |
 | fhirServerQueryAuth | object | |
 | &nbsp;&nbsp;mode | string | Either "user-bearer-token" or "basic" or "token" or "oauth2" |
