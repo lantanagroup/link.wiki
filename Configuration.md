@@ -31,8 +31,8 @@ When the UI launches it looks for `assets/config.json` and then `assets/local.js
 | formQuery | string | |
 | defaultField | Key/Value | |
 | &nbsp;&nbsp;facilityId | string | |
-| &nbsp;summaryCensusId | string | |
-| &nbsp;XXXX | string | Other fields that should have a default value (XXX = field id) |
+| &nbsp;&nbsp;summaryCensusId | string | |
+| &nbsp;&nbsp;XXXX | string | Other fields that should have a default value (XXX = field id) |
 
 ## UI
 
