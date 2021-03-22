@@ -43,7 +43,8 @@ api:
     # "Local" or "Remote".
     # If Local, executes the query from the API directly. Assumes the API has access to the fhir server being queried.
     mode: Local
-    fhir-server-base: https://fhir-ehr-code.cerner.com/r4/ec2458f2-1e24-41c8-b71b-0e701af7583d
+    # The FHIR server to query
+    fhir-server-base: 
     # Authentication information to be used when querying the FHIR server
     query-auth:
       # "None" or "Basic" or "Token" or "OAuth2"
