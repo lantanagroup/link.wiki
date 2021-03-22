@@ -1,12 +1,15 @@
-## Override API Config
+## Override Spring Config
 
-All configurable properties are in `config.json`. To override the configurable properties without touching the original `config.json` file:
+The `api` and `query-api` projects are Spring Boot applications. Spring has native support to override the config for the component.
 
-Copy the `config.json` file and rename to `config-local.json`. Make customizations to the `config-local.json` file and tell your deployed installation of nandina-api where to find the customized config file.
+All configurable properties are in `api.yml`. To override the configurable properties without touching the original `api.yml` file:
 
-Since @Autowired Environments will not be loaded you will need to set a VM option such as `-Dconfig=config-local.json` or whatever you named your local config file. This VM option is read in the `JsonPropertySourceFactory.java` file.
+Copy the `api.yml` file and rename to `api-local.json`. Make customizations to the `api-local.json` file and tell your deployed installation of `api` or `query-api` where to find the customized config file by specifying either:
 
-In source code, `config.json` is in `api/src/main/resources`. In a maven-compiled WAR file, it is in `WEB-INF/classes`. In the docker image, it is placed in the WAR placed in `/usr/local/tomcat/webapps/ROOT.war`, which gets extracted after the docker image is started in a container.
+* Environment variable `JAVA_OPTS` with a value of `-Dspring.config.location=file:/some/path/to/api-config.yml`
+* Environment variable named `SPRING_CONFIG_LOCATION` with a value of `file:/some/path/to/api-config.yml`
+
+On windows system, the value should be in the for of `file:/C:/some/path/to/api-config.yml`.
 
 ## Override UI Config
 
@@ -14,25 +17,73 @@ All configuration properties are in the `config.json` file.
 
 When the UI launches it looks for `assets/config.json` and then `assets/local.json`, and merges the two of them together; you don't have to re-specify all of the config parameters in `local.json` if they aren't different from `config.json`.
 
-## Server
+## API
 
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| fhirServerQueryBase | string | The base URL of the FHIR server used to query data when not connected via smart-on-fhir. |
-| fhirServerStoreBase | string | The base url of the FHIR server to use for storing data, such as audit logs. |
-| authJwksUrl| string | The full URL to the authentication provider's JWKS to validate authentication tokens when passed from the UI to the server. |
-| fhirServerQueryAuth | object | |
-| &nbsp;&nbsp;mode | string | Either "user-bearer-token" or "basic" or "token" or "oauth2" |
-| &nbsp;&nbsp;username | string | The username for mode "token" or the client id used for mode "oauth2" |
-| &nbsp;&nbsp;password | string | The password for mode "token" or the secret used for mode "oauth2" |
-| &nbsp;&nbsp;tokenUrl | string | The url to request a new token when mode is "oauth2" |
-| &nbsp;&nbsp;token | string | The pre-defined token used when mode is "token" |
-| prepareQuery | string | The class to use/execute prior to running any of the other query classes. |
-| formQuery | string | |
-| defaultField | Key/Value | |
-| &nbsp;&nbsp;facilityId | string | |
-| &nbsp;&nbsp;summaryCensusId | string | |
-| &nbsp;&nbsp;XXXX | string | Other fields that should have a default value (XXX = field id) |
+```yml
+api:
+  # URL where the FHIR server is that is used for storage
+  fhir-server-store:
+  # URL used to retrieve certs from identity provider to verify that JWT's are valid
+  auth-jwks-url: 
+  # The class used to download reports
+  downloader: com.lantanagroup.nandina.api.download.MeasureReportDownloader
+  # The class used to send reports
+  sender: com.lantanagroup.nandina.api.download.MeasureReportSender
+  # The URL to send reports to
+  send-url:
+  # List of measures supported by the system
+  measures:
+      # The internal ID of the measure
+    - id: 
+      # The URL of where the measure definition is stored
+      url: 
+      # The name/display of the measure for the UI
+      name: 
+  query:
+    # "Local" or "Remote".
+    # If Local, executes the query from the API directly. Assumes the API has access to the fhir server being queried.
+    mode: Local
+    fhir-server-base: https://fhir-ehr-code.cerner.com/r4/ec2458f2-1e24-41c8-b71b-0e701af7583d
+    query-auth:
+      auth-mode: OAuth2
+      username: 317986e4-e608-4d1c-9b84-da6146790730
+      password: VStlal_dOB3LDEgG93wx0ZEPDURZWamD
+      scopes: system/AllergyIntolerance.read system/Condition.read system/Observation.read system/Encounter.read system/Patient.read system/MedicationRequest.read system/Procedure.read
+      token-url: https://authorization.cerner.com/tenants/ec2458f2-1e24-41c8-b71b-0e701af7583d/protocols/oauth2/profiles/smart-v1/token
+```
+
+Alternative config for "Remote" query mode:
+
+```
+  query:
+    # The URL of the FHIR server being queried
+    fhir-server-base: 
+    # Whitelist of IP/host names that are allowed to execute queries
+    allowed-remote:
+      - 127.0.0.1
+    # Authentication information to be used when querying the FHIR server
+    query-auth:
+      # "None" or "Basic" or "Token" or "OAuth2"
+      auth-mode: OAuth2
+      # The username or client id to use with "Basic" and "OAuth2" modes respectively
+      username: 
+      # The password or secret to use with "Basic" and "OAuth2" modes respectively
+      password: 
+      # The scopes to request for OAuth2 mode
+      scopes: 
+      # The URL to make the token request from with client id, password and scopes
+      token-url: 
+```
+
+Alternative config for "Token" query auth mode:
+
+```
+    query-auth:
+      # "None" or "Basic" or "Token" or "OAuth2"
+      auth-mode: Token
+      # The token to send as "Authorization: Bearer <token>" when querying the FHIR server
+      token: 
+```
 
 ## UI
 
