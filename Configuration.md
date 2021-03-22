@@ -58,9 +58,6 @@ Alternative config for "Remote" query mode:
   query:
     # The URL of the FHIR server being queried
     fhir-server-base: 
-    # Whitelist of IP/host names that are allowed to execute queries
-    allowed-remote:
-      - 127.0.0.1
     # Authentication information to be used when querying the FHIR server
     query-auth:
       # "None" or "Basic" or "Token" or "OAuth2"
@@ -83,6 +80,28 @@ Alternative config for "Token" query auth mode:
       auth-mode: Token
       # The token to send as "Authorization: Bearer <token>" when querying the FHIR server
       token: 
+```
+
+## Query-API
+
+The `query-api` component can have its own configuration when running independently (Remotely) from the API:
+
+```yml
+query:
+  # The FHIR server to execute queries on
+  fhir-server-base: 
+  # An API Key that must be present in requests in the form of `Authorization: key <api-key>`
+  api-key: 
+  # Whitelist of IPs/hosts that are allowed to execute queries
+  allowed-remote:
+    - 127.0.0.1
+  # Authentication to use with the FHIR server being queried. Same as `API` component.
+  query-auth:
+    auth-mode: OAuth2
+    username: 
+    password: 
+    scopes: 
+    token-url: 
 ```
 
 ## UI
