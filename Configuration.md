@@ -44,12 +44,18 @@ api:
     # If Local, executes the query from the API directly. Assumes the API has access to the fhir server being queried.
     mode: Local
     fhir-server-base: https://fhir-ehr-code.cerner.com/r4/ec2458f2-1e24-41c8-b71b-0e701af7583d
+    # Authentication information to be used when querying the FHIR server
     query-auth:
+      # "None" or "Basic" or "Token" or "OAuth2"
       auth-mode: OAuth2
-      username: 317986e4-e608-4d1c-9b84-da6146790730
-      password: VStlal_dOB3LDEgG93wx0ZEPDURZWamD
-      scopes: system/AllergyIntolerance.read system/Condition.read system/Observation.read system/Encounter.read system/Patient.read system/MedicationRequest.read system/Procedure.read
-      token-url: https://authorization.cerner.com/tenants/ec2458f2-1e24-41c8-b71b-0e701af7583d/protocols/oauth2/profiles/smart-v1/token
+      # The username or client id to use with "Basic" and "OAuth2" modes respectively
+      username: 
+      # The password or secret to use with "Basic" and "OAuth2" modes respectively
+      password: 
+      # The scopes to request for OAuth2 mode
+      scopes: 
+      # The URL to make the token request from with client id, password and scopes
+      token-url: 
 ```
 
 Alternative config for "Remote" query mode:
@@ -62,13 +68,9 @@ Alternative config for "Remote" query mode:
     query-auth:
       # "None" or "Basic" or "Token" or "OAuth2"
       auth-mode: OAuth2
-      # The username or client id to use with "Basic" and "OAuth2" modes respectively
       username: 
-      # The password or secret to use with "Basic" and "OAuth2" modes respectively
       password: 
-      # The scopes to request for OAuth2 mode
       scopes: 
-      # The URL to make the token request from with client id, password and scopes
       token-url: 
 ```
 
