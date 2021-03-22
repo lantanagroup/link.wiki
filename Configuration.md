@@ -63,16 +63,11 @@ Alternative config for "Remote" query mode:
 
 ```yml
   query:
-    # The URL of the FHIR server being queried
-    fhir-server-base: 
-    # Authentication information to be used when querying the FHIR server
-    query-auth:
-      # "None" or "Basic" or "Token" or "OAuth2"
-      auth-mode: OAuth2
-      username: 
-      password: 
-      scopes: 
-      token-url: 
+    mode: Remote
+    # The location of where the `query-api` is hosted (ex: https://some-location.com)
+    url:
+    # The API key to send in the form of `Authorization: key <api-key>` when making requests to the `query-api`
+    api-key: 
 ```
 
 Alternative config for "Token" query auth mode:
