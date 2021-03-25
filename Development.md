@@ -47,3 +47,13 @@ docker build . --file Dockerfile.api --tag nandina-api
 docker build . --file Dockerfile.query-api --tag nandina-query-api
 docker build . --file Dockerfile.web --tag nandina-web
 ```
+
+## Java Docs
+
+Developer document is stored in the `/docs` folder. It is hosted by GitHub Pages at http://lantanagroup.github.io/nandina.
+
+To update the developer documentation:
+
+1. Delete the `/docs` folder
+2. Execute `mvn javadoc:aggregate` from the root directory
+3. Commit the changes to the `/docs` folder
