@@ -17,10 +17,3 @@
 9. When prompted to login to Cerner, use "portal" for username and password as indicated in the Cerner sandbox
 
 If you want to test queries against their FHIR server using a separate tool like Postman, set a breakpoint in the `HapiFhirAuthenticationInterceptor.interceptRequest()` method, and you can inspect what the url of the FHIR server is and the `Authorization` header's value should be. You can copy/paste those values into Postman to test. 
-
-## Testing with CLI
-1. Clone the repo
-2. run `mvn clean install`
-3. Navigate to the cli target folder where the jar file is located `nandina/cli/target`
-4. Run the jar file from the terminal with the following command: 
-   * `java -jar nandina-cli-jar-with-dependencies.jar -config <location of config-local.json> -list <location of cerner-encounter-list.json> -save <location to save zip file>/pillbox-report.zip`
