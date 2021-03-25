@@ -16,17 +16,18 @@ After all Node.JS dependencies have been installed, you can host the UI applicat
 You can use IntelliJ to run/launch the UI by creating a build configuration for `npm` that runs the `start` script.
 Note: IntelliJ *can* run/debug multiple build configs at a single time.
 
-## Building and running the REST API
+## Building and running the API
 
-The Nandina REST API (nandina-api) is in the `api` project/folder. It is dependent on other sibling projects, such as `nandina-query` and `nandina-core`. Common IDE's will automatically detect the maven structure and build dependencies in the correct order.
+The Nandina API is in the `api` project/folder. It is dependent on other sibling projects, such as `query` and `core`. Common IDE's will automatically detect the maven structure and build dependencies in the correct order.
+
+It can be configured to execute the query as part of the api, or it can be configured to request the query from the `query-api` component. Both the `api` and `query-api` components are run as spring boot applications. If your environment is configured to run the query locally, then you only need to run the `web` project and the `api` (Spring Boot) projects. But, if you're testing functionality related to executing the query in a remote location, you will need to run the `web`, `api`, and `query-api` projects simultaneously.
 
 ### IntelliJ
 
-To debug/run the API using IntelliJ, create a build configuration that runs as a `Spring Boot` application:
-* Main class: `com.lantanagroup.nandina.NandinaApp`
-* VM Options: `-Dserver.port=8081 -Dconfig.resource=config-local.json`
-   * config.resource = a resource on the classpath
-   * config.file = a path to the resource on the file system
+To debug/run the `api` or `query-api` using IntelliJ, create a build configuration that runs as a `Spring Boot` application:
+* Main class: `com.lantanagroup.nandina.api.ApiApplication`
+* VM Options: `-Dserver.port=8081`
+* Environment Variables: `SPRING_CONFIG_LOCATION=file:<path-to-your-development-config>/api-local.yml`
 * Use classpath of module: `api`
 
 ## Version Updates
@@ -42,8 +43,7 @@ mvn versions:commit
 ## Docker
 
 ```
-cd /project/root
-docker build . --tag nandina-api
-cd /project/root/web
-docker build . --tag nandina-web
+docker build . --file Dockerfile.api --tag nandina-api
+docker build . --file Dockerfile.query-api --tag nandina-query-api
+docker build . --file Dockerfile.web --tag nandina-web
 ```
