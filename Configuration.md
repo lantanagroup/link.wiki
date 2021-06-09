@@ -11,7 +11,7 @@ Copy the `api.yml` file and rename to `api-local.json`. Make customizations to t
 
 On windows system, the value should be in the for of `file:/C:/some/path/to/api-config.yml`.
 
-## Override UI Config
+## UI/Web
 
 All configuration properties are in the `config.json` file.
 
@@ -31,6 +31,16 @@ api:
   sender: com.lantanagroup.nandina.api.download.MeasureReportSender
   # The URL to send reports to
   send-url:
+  # CORS configuration used for browser interaction with the API
+  cors:
+    allowed-origins: '*'
+    allowed-headers: '*'
+    allowed-credentials: true
+    allowed-methods:
+      - GET
+      - POST
+      - PUT
+      - OPTIONS
   # List of measures supported by the system
   measures:
       # The internal ID of the measure
@@ -39,6 +49,12 @@ api:
       url: 
       # The name/display of the measure for the UI
       name: 
+  # Location information to be included in all reports
+  measure-location:
+    system:
+    value:
+    latitude:
+    longitude:
   query:
     # "Local" or "Remote"
     # If Local, executes the query from the API directly. Assumes the API has access to the fhir server being queried.
