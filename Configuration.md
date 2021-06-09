@@ -40,26 +40,17 @@ api:
       # The name/display of the measure for the UI
       name: 
   query:
-    # "Local" or "Remote".
+    # "Local" or "Remote"
     # If Local, executes the query from the API directly. Assumes the API has access to the fhir server being queried.
     mode: Local
-    # The FHIR server to query
-    fhir-server-base: 
-    # Authentication information to be used when querying the FHIR server
-    query-auth:
-      # "None" or "Basic" or "Token" or "OAuth2"
-      auth-mode: OAuth2
-      # The username or client id to use with "Basic" and "OAuth2" modes respectively
-      username: 
-      # The password or secret to use with "Basic" and "OAuth2" modes respectively
-      password: 
-      # The scopes to request for OAuth2 mode
-      scopes: 
-      # The URL to make the token request from with client id, password and scopes
-      token-url: 
+query:
+  # The FHIR server to query
+  fhir-server-base: 
+  # The class to use to authenticate queries to the FHIR server
+  query-auth:
 ```
 
-Alternative config for "Remote" query mode:
+Alternative config for "Remote" query mode in the API config:
 
 ```yml
   query:
@@ -70,14 +61,39 @@ Alternative config for "Remote" query mode:
     api-key: 
 ```
 
-Alternative config for "Token" query auth mode:
+### Auth Methods
+
+#### Cerner
+
+Example:
 
 ```yml
-    query-auth:
-      # "None" or "Basic" or "Token" or "OAuth2"
-      auth-mode: Token
-      # The token to send as "Authorization: Bearer <token>" when querying the FHIR server
-      token: 
+query:
+  fhir-server-base: https://fhir-ehr-code.cerner.com/r4/ec2458f2-1e24-41c8-b71b-0e701af7583d
+  auth-class: com.lantanagroup.link.query.auth.CernerAuth
+  auth:
+    cerner:
+      client-id: 
+      secret: 
+      scopes: system/AllergyIntolerance.read system/Condition.read system/Observation.read system/Encounter.read system/Patient.read system/MedicationRequest.read system/Procedure.read
+      token-url: https://authorization.cerner.com/tenants/ec2458f2-1e24-41c8-b71b-0e701af7583d/protocols/oauth2/profiles/smart-v1/token
+```
+
+#### Epic
+
+Example: 
+
+```yml
+query:
+  fhir-server-base: https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4
+  auth-class: com.lantanagroup.link.query.auth.EpicAuth
+  auth:
+    epic:
+      # The private key you used to register your application with Epic-on-FHIR. The value of this property should be a PK8 representation of the key, without the BEGIN and END tags.
+      key: 
+      clientId: 
+      tokenUrl: https://fhir.epic.com/interconnect-fhir-oauth/oauth2/token
+      audience: https://fhir.epic.com/interconnect-fhir-oauth/oauth2/token
 ```
 
 ## Query-API
@@ -93,13 +109,8 @@ query:
   # Whitelist of IPs/hosts that are allowed to execute queries
   allowed-remote:
     - 127.0.0.1
-  # Authentication to use with the FHIR server being queried. Same as `API` component.
-  query-auth:
-    auth-mode: OAuth2
-    username: 
-    password: 
-    scopes: 
-    token-url: 
+  # The class to use to authenticate fhir server queries, the same as above for the API component
+  auth-class:
 ```
 
 ## UI
