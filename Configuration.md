@@ -147,17 +147,3 @@ query:
   # The class to use to authenticate fhir server queries, the same as above for the API component
   auth-class:
 ```
-
-## UI
-
-| Property | Type | Description |
-| -------- | ----------- | ---------- |
-| apiUrl | string | The public URL of the Nandina API service. |
-| oauth | object | |
-| &nbsp;&nbsp;&nbsp;issuer | string | |
-| &nbsp;&nbsp;&nbsp;clientId | string | |
-| &nbsp;&nbsp;&nbsp;scope | string | |
-| smart | array<object> | A repeatable set of configurations for smart-on-fhir integrations |
-| &nbsp;&nbsp;&nbsp;issuer | string | |
-| &nbsp;&nbsp;&nbsp;clientId | string | |
-| &nbsp;&nbsp;&nbsp;scope | string | |
