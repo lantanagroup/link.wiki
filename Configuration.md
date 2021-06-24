@@ -17,6 +17,25 @@ All configuration properties are in the `config.json` file.
 
 When the UI launches it looks for `assets/config.json` and then `assets/local.json`, and merges the two of them together; you don't have to re-specify all of the config parameters in `local.json` if they aren't different from `config.json`.
 
+* apiUrl: Where the API component is publicly deployed to
+* oauth: A complex object that contains other properties related to authentication
+   * issuer: A link to where the identity provider is hosted for authenticating users
+   * clientId: The ID of the client application in the identity provider
+   * scope: A space-separated list of scopes that is requested for each user
+
+Example:
+
+```json
+{
+  "apiUrl": "http://localhost:8082",
+  "oauth": {
+    "issuer": "http://some-oauth.com/auth/realms/NHSNLink",
+    "clientId": "nhsnlink-app",
+    "scope": "openid profile email"
+  }
+}
+```
+
 ## API
 
 ```yml
