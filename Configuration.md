@@ -115,6 +115,8 @@ Alternative config for "Remote" query mode in the API config:
 
 #### Cerner
 
+See the [CernerAuthConfig Java Docs](https://lantanagroup.github.io/link/com/lantanagroup/link/query/auth/CernerAuthConfig.html) for a full list/description of supported configuration properties.
+
 Example:
 
 ```yml
@@ -131,6 +133,8 @@ query:
 
 #### Epic
 
+See the [EpicAuthConfig Java Docs](https://lantanagroup.github.io/link/com/lantanagroup/link/query/auth/EpicAuthConfig.html) for a full list/description of supported configuration properties.
+
 Example: 
 
 ```yml
@@ -145,6 +149,14 @@ query:
       tokenUrl: https://fhir.epic.com/interconnect-fhir-oauth/oauth2/token
       audience: https://fhir.epic.com/interconnect-fhir-oauth/oauth2/token
 ```
+
+#### Basic
+
+See the [BasicAuthConfig Java Docs](https://lantanagroup.github.io/link/com/lantanagroup/link/query/auth/BasicAuthConfig.html) for a full list/description of supported configuration properties.
+
+#### Static Token
+
+See the [TokenAuthConfig Java Docs](https://lantanagroup.github.io/link/com/lantanagroup/link/query/auth/TokenAuthConfig.html) for a full list/description of supported configuration properties.
 
 ## Query-API
 
