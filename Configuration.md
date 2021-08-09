@@ -71,7 +71,7 @@ api:
       - POST
       - PUT
       - OPTIONS
-  # List of report definitions supported by the system
+  # Configuration for report definitions supported by the system
   report-defs:
     # Number of times to retry getting the report definitions from the specified URLs
     max-retry: 5
