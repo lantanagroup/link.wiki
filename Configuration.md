@@ -45,11 +45,22 @@ api:
   # URL used to retrieve certs from identity provider to verify that JWT's are valid
   auth-jwks-url: 
   # The class used to download reports
-  downloader: com.lantanagroup.nandina.api.download.MeasureReportDownloader
+  downloader: com.lantanagroup.link.nhsn.MeasureReportDownloader
   # The class used to send reports
-  sender: com.lantanagroup.nandina.api.download.MeasureReportSender
+  sender: com.lantanagroup.link.nhsn.MeasureReportSender
   # The URL to send reports to
   send-url:
+  - https://url1
+  - https://url2
+  # The class used to determine the list of patient ids that should be queried for
+  patient-id-resolver: com.lantanagroup.link.nhsn.StoredListProvider
+  # The "system" value of identifiers for DocumentReference resources created to index reports generated
+  document-reference-system: urn:ietf:rfc:3986
+  # Configuration specific to terminology, such as value sets
+  terminology:
+    covid-codes-value-set: classpath:2.16.840.1.113762.1.4.1146.1124.xml
+    ventilator-codes-value-set: classpath:mechanical-ventilators.xml
+    intubation-procedure-codes-value-set: classpath:intubation-procedures.xml
   # CORS configuration used for browser interaction with the API
   cors:
     allowed-origins: '*'
@@ -60,17 +71,19 @@ api:
       - POST
       - PUT
       - OPTIONS
-  # List of measures supported by the system
-  measures:
-      # The internal ID of the measure
-    - id: 
-      # The URL of where the measure definition is stored
-      url: 
-      # The name/display of the measure for the UI
-      name: 
-  # Location information to be included in all reports
+  # List of report definitions supported by the system
+  report-defs:
+    # Number of times to retry getting the report definitions from the specified URLs
+    max-retry: 5
+    # How long to wait (in milliseconds) between retries
+    retry-wait: 5000
+    # A list of URLs for each of the report definitions supported by the system
+    urls:
+    - https://url.com/report-def-1
+    - https://url.com/report-def-2
+  # Location information to be included in all MeasureReport resources exported/sent from the system
   measure-location:
-    system:
+    system: 
     value:
     latitude:
     longitude:
