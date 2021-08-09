@@ -33,5 +33,8 @@ Developer document is stored in the `/docs` folder. It is hosted by GitHub Pages
 To update the developer documentation:
 
 1. Delete the `/docs` folder
+2. Execute `mvn clean install` from the root directory.
+   This will de-lombok the source code and create .java files in each project's target/generated-sources directory that includes getters/setters and their respective comments.
 2. Execute `mvn javadoc:aggregate` from the root directory
+   The maven javadoc plugin is configured in the root POM.xml file to use `target/generated-sources/delombok` for each of the modules to base it's sources on.
 3. Commit the changes to the `/docs` folder
