@@ -38,6 +38,8 @@ Example:
 
 ## API
 
+See the [ApiConfig Java Docs](https://lantanagroup.github.io/link/com/lantanagroup/link/config/api/ApiConfig.html) for a full list/description of supported configuration properties.
+
 ```yml
 api:
   # URL where the FHIR server is that is used for storage
@@ -145,6 +147,8 @@ query:
 ```
 
 ## Query-API
+
+See the [QueryConfig Java Docs](https://lantanagroup.github.io/link/com/lantanagroup/link/config/query/QueryConfig.html) for a full list/description of supported configuration properties.
 
 The `query-api` component can have its own configuration when running independently (Remotely) from the API:
 
