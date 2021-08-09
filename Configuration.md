@@ -93,6 +93,8 @@ api:
     # "Local" or "Remote"
     # If Local, executes the query from the API directly. Assumes the API has access to the fhir server being queried.
     mode: Local
+
+# See the QueryAPI section below for a more-complete description of the configurable properties in this section
 query:
   # The FHIR server to query
   fhir-server-base: 
