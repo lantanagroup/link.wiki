@@ -1,3 +1,13 @@
+## Requirements
+
+### Lombok
+
+This project uses Lombok to reduce the use of simple patterns, like creating getters/setters.
+
+The Maven POM.xml files reference the Lombok dependencies so that Maven can build the project correctly.
+
+To build this project using an IDE, the Lombok IDE extension must be installed. See [this documentation](https://www.baeldung.com/lombok-ide) on how to install the IDE extension.
+
 ## Building and running for development
 
 1. Clone this repo locally
