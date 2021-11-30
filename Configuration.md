@@ -172,7 +172,9 @@ query:
   fhir-server-base: 
   # An API Key that must be present in requests in the form of `Authorization: key <api-key>`
   api-key: 
-  # Whitelist of IPs/hosts that are allowed to execute queries
+  # (optional) The host/ip address of the proxy server that will be making requests to the query-api/agent
+  proxy-address: 10.0.0.1
+  # Whitelist of IPs/hosts that are allowed to execute queries. If proxy-address is also specified, this is compared to the x-forwarded-for or x-real-ip header values passed forward from the proxy server.
   allowed-remote:
     - 127.0.0.1
   # The class to use to authenticate fhir server queries, the same as above for the API component
