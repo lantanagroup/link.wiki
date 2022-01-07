@@ -1,0 +1,1 @@
+The `cli` project represents a command line interface for executing common actions for Link.
