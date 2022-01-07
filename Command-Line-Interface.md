@@ -75,7 +75,7 @@ Example:
 query -patient Patient/SomePatientId -output c:\users\some-user\Downloads\somepatientid.xml
 ```
 
-## Command: generateandsubmit
+## Command: generate-and-submit
 
 The command executes an HTTP request to an installation of Link to generate a report, and then immediately submits the report.
 
@@ -85,7 +85,7 @@ Parameters for this command are all defined in a custom configuration. For examp
 
 ```yaml
 cli:
-  generateandsubmit:
+  generate-and-submit:
     api-url: http://location-of-link-installation.com/api
     period-start: -48
     period-end: -24
@@ -95,4 +95,10 @@ cli:
       user: auth-user
       pass: auth-pass
       scope: Observation.read Patient.read Encounter.read ...
+```
+
+Example:
+
+```
+generate-and-submit
 ```
