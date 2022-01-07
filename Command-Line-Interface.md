@@ -41,6 +41,34 @@ The command executes the query class as specified in configuration and bundles t
 | -patient | (Required) The patient to query for (only one at a time). i.e. "Patient/PatientFhirId" or "<system>|<identifier>"
 | -output | (Optional) A path to store the patient data bundle |
 
+Additional information about what EHR's FHIR server to query for data from is stored in the config file:
+
+**link-cli.yml**
+
+```yaml
+query:
+  query-class: com.lantanagroup.link.query.uscore.Query
+  fhir-server-base: https://ehr-fhir-server/api/FHIR/R4
+  auth-class: com.lantanagroup.link.query.auth.EpicAuth
+  auth:
+    epic:
+      key: 'MIIEvQ...'
+      tokenUrl: https://oauth-server/oauth2/token
+      audience: https://oauth-server/oauth2/token
+      clientId: <the-client-id>
+  uscore:
+    queries:
+      - Encounter?patient=Patient/{{patientId}}
+      - Condition?category=encounter-diagnosis&patient=Patient/{{patientId}}
+      - Condition?category=problem-list-item&patient=Patient/{{patientId}}
+      - MedicationRequest?patient=Patient/{{patientId}}
+      - Observation?category=laboratory&patient=Patient/{{patientId}}
+      - AllergyIntolerance?clinical-status=active&patient=Patient/{{patientId}}
+      - Procedure?patient=Patient/{{patientId}}
+      - ServiceRequest?patient=Patient/{{patientId}}
+      - Coverage?patient=Patient/{{patientId}}
+```
+
 Example:
 
 ```
@@ -55,7 +83,7 @@ Parameters for this command are all defined in a custom configuration. For examp
 
 **link-cli.yml**
 
-```yml
+```yaml
 cli:
   generateandsubmit:
     api-url: http://location-of-link-installation.com/api
