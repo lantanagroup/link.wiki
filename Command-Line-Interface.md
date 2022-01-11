@@ -38,7 +38,7 @@ The command executes the query class as specified in configuration and bundles t
 
 | Parameter | Description |
 | --------- | ----------- |
-| -patient | (Required) The patient to query for (only one at a time). i.e. "Patient/PatientFhirId" or "<system>|<identifier>"
+| -patient | (Required) The patient to query for (only one at a time). i.e. "Patient/PatientFhirId" or "<system>|<identifier>". Can specify multiple patients by using a comma (,) with no spaces.
 | -output | (Optional) A path to store the patient data bundle |
 
 Additional information about what EHR's FHIR server to query for data from is stored in the config file:
