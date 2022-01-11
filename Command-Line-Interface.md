@@ -69,10 +69,12 @@ query:
       - Coverage?patient=Patient/{{patientId}}
 ```
 
-Example:
+Examples:
 
 ```
 query -patient Patient/SomePatientId -output c:\users\some-user\Downloads\somepatientid.xml
+query -patient Patient/SomePatientId1,Patient/SomePatientId2,Patient/SomePatientId3 -output c:\users\some-user\Downloads\somepatientid.xml
+query -patient http://some-system|patient-mrn-1,http://some-system|patient-mrn-2 -output c:\users\some-user\Downloads\somepatientid.xml
 ```
 
 ## Command: generate-and-submit
