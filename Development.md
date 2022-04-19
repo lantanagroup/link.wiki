@@ -38,7 +38,7 @@ docker build . --file Dockerfile.web --tag nandina-web
 
 ## Java Docs
 
-Developer document is stored in the `/docs` folder. It is hosted by GitHub Pages at http://lantanagroup.github.io/nandina.
+Developer document is stored in the `/docs` folder. It is hosted by GitHub Pages at http://lantanagroup.github.io/link.
 
 To update the developer documentation:
 
