@@ -14,6 +14,6 @@
 To run the docker image:
 
 ```
-docker run -d -v /some/config-local.json:/nandina.json -e JAVA_OPTS=-Dconfig=/nandina.json nandina-api
-docker run -d -v /some/config.json:/usr/share/nginx/html/assets/local.json nandina-web
+docker run -d -v /some/config-local.json:/nhsnlink.json -e JAVA_OPTS=-Dconfig=/nhsnlink.json nhsnlink-api
+docker run -d -v /some/config.json:/usr/share/nginx/html/assets/local.json nhsnlink-web
 ```
