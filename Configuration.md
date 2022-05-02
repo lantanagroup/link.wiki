@@ -9,7 +9,7 @@ Copy the `api.yml` file and rename to `api-local.json`. Make customizations to t
 * Environment variable `JAVA_OPTS` with a value of `-Dspring.config.location=file:/some/path/to/api-config.yml`
 * Environment variable named `SPRING_CONFIG_LOCATION` with a value of `file:/some/path/to/api-config.yml`
 
-On windows system, the value should be in the for of `file:/C:/some/path/to/api-config.yml`.
+On windows system, the value should be in the form of `file:/C:/some/path/to/api-config.yml`.
 
 ## UI/Web
 
