@@ -28,7 +28,7 @@ Example config.json:
 
 ```json
 {
-  "getHelpUrl": "https://nhsnlink.atlassian.net/servicedesk/customer/portal/1",
+  "getHelpUrl": "https://servicedeskURL/servicedesk/portal",
   "apiUrl": "http://localhost:8082"
 }
 ```
