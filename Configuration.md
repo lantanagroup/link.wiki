@@ -236,7 +236,7 @@ query:
 
 ## Consumer-API
 
-See the [ConsumerConfig Java Docs](![image](https://user-images.githubusercontent.com/103079775/166248204-cef0fd01-0176-43bc-86cb-e1253ea04bfb.png)) for a full list/description of supported configuration properties.
+See the [ConsumerConfig Java Docs](https://lantanagroup.github.io/link/com/lantanagroup/link/config/consumer/ConsumerConfig.html) for a full list/description of supported configuration properties.
 
 The `consumer-api` component can have its own configuration when running independently (Remotely) from the API:
 
