@@ -38,8 +38,8 @@ Example local.json:
 ```json
 {
   "oauth": {   
-      "issuer": "https://oauth.nhsnlink.org/auth/realms/NHSNLink",   
-      "clientId": "nhsnlink-app",   
+      "issuer": "https://oauth.issuerURL.com",   
+      "clientId": "appname-app",   
       "scope": "openid profile email"   
     } 
 }
