@@ -17,7 +17,7 @@ All configuration properties are in the `config.json` file.
 
 When the UI launches it looks for `assets/config.json` and then `assets/local.json`, and merges the two of them together; you don't have to re-specify all of the config parameters in `local.json` if they aren't different from `config.json`.
 
-* apiUrl: Where the API component is publicly deployed to
+* apiUrl: Where the API component is publicly deployed to. Make sure this URL matches the environment it is deployed to as it can effect security validation.
 * getHelpUrl: A URL where you can link to for help/service desk resources.
 * oauth: A complex object that contains other properties related to authentication
    * issuer: A link to where the identity provider is hosted for authenticating users
