@@ -147,7 +147,7 @@ query:
    - Location
    - Medication
 
-# Consumer settings
+# See the ConsumerAPI section below for a more-complete description of the configurable properties in this section
 consumer: 
   # URL used to retrieve certs from identity provider to verify that JWT's are valid
   auth-jwks-url: 
@@ -232,4 +232,18 @@ query:
     - 127.0.0.1
   # The class to use to authenticate fhir server queries, the same as above for the API component
   auth-class:
+```
+
+## Consumer-API
+
+See the [ConsumerConfig Java Docs](![image](https://user-images.githubusercontent.com/103079775/166248204-cef0fd01-0176-43bc-86cb-e1253ea04bfb.png)) for a full list/description of supported configuration properties.
+
+The `consumer-api` component can have its own configuration when running independently (Remotely) from the API:
+
+```yml
+consumer:
+   # URL used to retrieve certs from identity provider to verify that JWT's are valid
+  auth-jwks-url: 
+  # URL of the JWT issuer
+  issuer:
 ```
