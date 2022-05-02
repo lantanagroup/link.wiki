@@ -37,14 +37,10 @@ Example local.json:
 
 ```json
 {
-  "oauth": { 
-  
-      "issuer": "https://oauth.nhsnlink.org/auth/realms/NHSNLink", 
-  
-      "clientId": "nhsnlink-app", 
-  
-      "scope": "openid profile email" 
-  
+  "oauth": {   
+      "issuer": "https://oauth.nhsnlink.org/auth/realms/NHSNLink",   
+      "clientId": "nhsnlink-app",   
+      "scope": "openid profile email"   
     } 
 }
 ```
@@ -59,6 +55,8 @@ api:
   fhir-server-store:
   # URL used to retrieve certs from identity provider to verify that JWT's are valid
   auth-jwks-url: 
+  # URL of the JWT issuer
+  issuer: 
   # The class used to download reports
   downloader: com.lantanagroup.link.nhsn.MeasureReportDownloader
   # The class used to send reports
@@ -67,9 +65,13 @@ api:
   send-url:
   - https://url1
   - https://url2
+  # evaluation service
+  evaluation-service: https://https://url.com/fhir
+  # terminology service
+  terminology-service: https://https://url.com/fhir
   # The class used to determine the list of patient ids that should be queried for
   patient-id-resolver: com.lantanagroup.link.nhsn.StoredListProvider
-  # The "system" value of identifiers for DocumentReference resources created to index reports generated
+  # The "system" value of identifiers for DocumentReference resources created to index reports generated 
   document-reference-system: urn:ietf:rfc:3986
   # Configuration specific to terminology, such as value sets
   terminology:
@@ -92,6 +94,15 @@ api:
     max-retry: 5
     # How long to wait (in milliseconds) between retries
     retry-wait: 5000
+    # OPTIONAL: authentication settings, if no authentication is needed do not add this section
+    auth:
+      # Mode -> Password or Client
+      credential-mode: 
+      token-url: 
+      username: 
+      password: 
+      client-id: 
+      scope: 
     # A list of URLs for each of the report definitions supported by the system
     urls:
     - https://url.com/report-def-1
@@ -106,13 +117,42 @@ api:
     # "Local" or "Remote"
     # If Local, executes the query from the API directly. Assumes the API has access to the fhir server being queried.
     mode: Local
+    # concept maps
+    concept-maps:
+
+# Sender settings
+sender:
+  fhir:    
+    send-urls:
+      - url:
+        auth-config:
+          # Password or Client
+          credential-mode: 
+          token-url: 
+          username: 
+          password: 
+          client-id: 
+          scope: 
 
 # See the QueryAPI section below for a more-complete description of the configurable properties in this section
 query:
   # The FHIR server to query
-  fhir-server-base: 
-  # The class to use to authenticate queries to the FHIR server
-  query-auth:
+  fhir-server-base: https://url.com/fhir
+  # patient resource types (ex: Encounter, Condition, Procedure, etc.)
+  patient-resource-types:
+   - Encounter
+   - Observation
+  # additional non-patient resource types
+  other-resource-types:
+   - Location
+   - Medication
+
+# Consumer settings
+consumer: 
+  # URL used to retrieve certs from identity provider to verify that JWT's are valid
+  auth-jwks-url: 
+  # URL of the JWT issuer
+  issuer:
 ```
 
 Alternative config for "Remote" query mode in the API config:
