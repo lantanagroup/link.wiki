@@ -119,7 +119,9 @@ api:
     mode: Local
     # concept maps
     concept-maps:
+```
 
+```yml
 # Sender settings
 sender:
   fhir:    
@@ -133,7 +135,9 @@ sender:
           password: 
           client-id: 
           scope: 
+```
 
+```yml
 # See the QueryAPI section below for a more-complete description of the configurable properties in this section
 query:
   # The FHIR server to query
@@ -146,7 +150,9 @@ query:
   other-resource-types:
    - Location
    - Medication
+```
 
+```yml
 # See the ConsumerAPI section below for a more-complete description of the configurable properties in this section
 consumer: 
   # URL used to retrieve certs from identity provider to verify that JWT's are valid
