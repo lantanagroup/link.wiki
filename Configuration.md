@@ -127,6 +127,8 @@ sender:
   fhir:    
     send-urls:
       - url:
+        # Enable gzip compression
+        compress: true/false
         auth-config:
           # Password or Client
           credential-mode: 
