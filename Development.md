@@ -46,38 +46,7 @@ The `springdoc` module includes functionality to automatically generate the swag
 
 The `application.yml` file for the service has swagger config sections to indicate where the swagger spec is located for the UI, and includes information about callback URLs for OAuth2 authentication requests.
 
-```yml
-springdoc:
-  # Basic scanning setup if the automated generation of the swagger spec was used
-  packages-to-scan: com.lantanagroup.link
-  packages-to-exclude: org.hl7.fhir, org.hl7.fhir.r4.model
-  pre-loading-enabled: true
-  show-login-endpoint: true
-  api-docs:
-    # If enabled is false, swagger UI is not deployed
-    enabled: true
-    # Location of where the generated swagger specs are exposed
-    path: /api-docs
-    # Excludes all packages in Link from the generated swagger spec. Remove this to auto-generate the swagger spec again.
-    packages-to-exclude: com.lantanagroup.link
-  swagger-ui:
-    disable-swagger-default-url: true
-    enabled: true
-    # The location of the swagger spec
-    url: /api/docs
-    # The path that should be used to access the Swagger UI. Produces a redirect (Location response header) to the correct /api/docs destination for Swagger UI
-    path: /api-docs.html
-    # Update this in an override config to enable OAuth2 authentication within Swagger UI
-    oauth2RedirectUrl: http://localhost:8082/swagger-ui/oauth2-redirect.html
-
-# Custom config used by ApiController (for example) to add security scheme information the response of /api/docs
-swagger:
-  auth-url: 
-  token-url: 
-  scope:
-    - openid
-    - profile
-```
+See [Configuration - Swagger REST API Docs](https://github.com/lantanagroup/link/wiki/Configuration#swagger-rest-api-docs) for more details
 
 ## Java Docs
 
