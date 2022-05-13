@@ -39,8 +39,11 @@ docker build . --file Dockerfile.web --tag nandina-web
 ## Swagger Docs
 
 Swagger docs are created for REST services and live in the component's `src/main/resources` folder as `swagger.yml`.
+
 The `springdoc` module is used to create a UI for the swagger docs within the service. A REST endpoint at (for example) `/api/docs` responds with the `swagger.yml` content, and ammends security context information that is configured for the service. The security context information allows the SwaggerUI to authenticate against an OAuth2 provider and passes the token in requests executed within the swagger UI.
+
 The `springdoc` module includes functionality to automatically generate the swagger specification based on annotations in the java code. This functionality is not used.
+
 The `application.yml` file for the service has swagger config sections to indicate where the swagger spec is located for the UI, and includes information about callback URLs for OAuth2 authentication requests.
 
 ```yml
