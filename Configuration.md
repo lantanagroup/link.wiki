@@ -174,37 +174,31 @@ Alternative config for "Remote" query mode in the API config:
     api-key: 
 ```
 
-### Swagger REST API Docs
+### Logging with Logback
 
-The application can produce REST documentation using Swagger UI if configured to do so. This is enabled by default, but can be disabled using `springdoc.api-docs.enabled` configuration property.
+You can provide a custom logback configuration file with one of two methods.
 
-Swagger UI is currently only available for the `api` service but will be added to the `agent` and `consumer` services in the future.
+As a JVM argument when launching the API on a bare-metal environment:
 
-The follow explains the configurations related to swagger:
+```bash
+-Dlogging.config=/c:/some/directory/logback.xml
+```
+
+As an application configuration property:
 
 ```yml
-springdoc:
-  # Basic scanning setup if the automated generation of the swagger spec was used
-  packages-to-scan: com.lantanagroup.link
-  packages-to-exclude: org.hl7.fhir, org.hl7.fhir.r4.model
-  pre-loading-enabled: true
-  show-login-endpoint: true
-  api-docs:
-    # If enabled is false, swagger UI is not deployed
-    enabled: true
-    # Location of where the generated swagger specs are exposed
-    path: /api-docs
-    # Excludes all packages in Link from the generated swagger spec. Remove this to auto-generate the swagger spec again.
-    packages-to-exclude: com.lantanagroup.link
-  swagger-ui:
-    disable-swagger-default-url: true
-    enabled: true
-    # The location of the swagger spec
-    url: /api/docs
-    # The path that should be used to access the Swagger UI. Produces a redirect (Location response header) to the correct /api/docs destination for Swagger UI
-    path: /api-docs.html
-    # Update this in an override config to enable OAuth2 authentication within Swagger UI
-    oauth2RedirectUrl: http://localhost:8082/swagger-ui/oauth2-redirect.html
+logging:
+  config: /c:/some/directory/logback.xml
+```
+
+### Swagger REST API Docs
+
+The API component has an `/api/docs` endpoint that returns a Swagger spec/definition. This swagger specification can be loaded into the Swagger UI to provide a graphical user interface to Link's REST API.
+
+```yml
+api:
+  # The public HTTP[S] address that should be included as the "server" in the swagger spec, which allows the SwaggerUI's "Try Out" functionality
+  public-address: 
 
 # Custom config used by ApiController (for example) to add security scheme information the response of /api/docs
 swagger:
