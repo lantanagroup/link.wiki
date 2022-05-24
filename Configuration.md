@@ -284,8 +284,26 @@ See the [ConsumerConfig Java Docs](https://lantanagroup.github.io/link/com/lanta
 The `consumer-api` component can have its own configuration when running independently (Remotely) from the API:
 
 ```yml
+spring:
+  # URL for database
+  datasource: 'jdbc:postgresql://db-url:5432/consumer?ssl=true&sslmode=require'
+  username: 'user@db-url'
+  password: 'password'
+  jpa:
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+      hibernate.hbm2ddl.auto: update
+    hibernate:
+      ddl-auto: update
 consumer:
-   # URL used to retrieve certs from identity provider to verify that JWT's are valid
+  # Permissions for consumer usage
+  permissions:
+    - resourceType: Bundle
+      roles:
+      - name: default
+        permission:
+        - write
+  # URL used to retrieve certs from identity provider to verify that JWT's are valid
   auth-jwks-url: 
   # URL of the JWT issuer
   issuer:
