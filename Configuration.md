@@ -66,9 +66,9 @@ api:
   - https://url1
   - https://url2
   # evaluation service
-  evaluation-service: https://https://url.com/fhir
+  evaluation-service: https://url.com/fhir
   # terminology service
-  terminology-service: https://https://url.com/fhir
+  terminology-service: https://url.com/fhir
   # The class used to determine the list of patient ids that should be queried for
   patient-id-resolver: com.lantanagroup.link.nhsn.StoredListProvider
   # The "system" value of identifiers for DocumentReference resources created to index reports generated 
